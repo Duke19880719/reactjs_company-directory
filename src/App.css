@@ -1,0 +1,561 @@
+/* =========================================
+   核心變數與背景畫布感
+   ========================================= */
+:root {
+    --bg-color: #f2f0eb; /* 暖米灰色 */
+    --card-bg: #ffffff;
+    --text-main: #1a1a1a; /* 極深灰 */
+    --accent-color: #e05a47; /* 磚紅色 */
+    --border-color: #1a1a1a;
+    --shadow-distance: 4px; 
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--text-main);
+    margin: 0;
+    padding: 60px 20px;
+    line-height: 1.6;
+}
+
+#root {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   標題設計 
+   ========================================= */
+
+.company-directory-container h1 {
+    font-family: 'Garamond', 'Georgia', serif; 
+    font-size: 3.5rem;
+    font-weight: 400; 
+    text-align: left; 
+    color: var(--text-main);
+    margin-bottom: 0px;
+    border-bottom: 3px solid var(--text-main); 
+    padding-bottom: 20px;
+    letter-spacing: -0.03em;
+}
+
+.company-directory-container h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: left;
+    color: var(--accent-color);
+    margin-top: 15px;
+    margin-bottom: 60px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    display: flex;
+    align-items: center;
+}
+
+/* 裝飾線：在 H2 後面加一條橫線 */
+.company-directory-container h2::after {
+    content: '';
+    flex-grow: 1;
+    height: 1px;
+    background-color: var(--text-main);
+    margin-left: 20px;
+    opacity: 0.3;
+}
+
+/* =========================================
+   列表網格 
+   ========================================= */
+.contact-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px; /* 增加間距 */
+}
+
+/* =========================================
+   卡片設計 - 幾何與硬陰影 (Neo-Brutalism)
+   ========================================= */
+.contact-card {
+    position: relative;
+    background: var(--card-bg);
+    border: 2px solid var(--text-main); /* 實線邊框 */
+    border-radius: 0; /* 直角 */
+    padding: 30px;
+    
+    /*硬陰影 (No Blur) */
+    box-shadow: var(--shadow-distance) var(--shadow-distance) 0px var(--text-main);
+    
+    transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 1;
+}
+
+/* 懸停效果：卡片回彈，陰影變色 */
+.contact-card:hover {
+    transform: translate(2px, 2px); /* 模擬按下的感覺 */
+    box-shadow: 2px 2px 0px var(--accent-color); /* 陰影縮短並變色 */
+    border-color: var(--text-main);
+}
+
+
+
+/* 姓名 */
+.contact-card h1 {
+    font-family: 'Garamond', 'Times New Roman', serif; /* 姓名用襯線體 */
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0 0 20px 0;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed #ccc; /* 虛線分隔 */
+    letter-spacing: -0.02em;
+}
+
+/* 資訊區域 */
+.contact-card p {
+    font-family: 'Courier New', Courier, monospace; 
+    font-size: 0.9rem;
+    margin: 10px 0;
+    color: #444;
+    display: flex;
+    flex-direction: column; 
+}
+
+/* 標籤做成小標題樣式 */
+.contact-card strong {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #888;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+    display: block; 
+}
+
+/* =========================================
+   6. 按鈕設計 - 幾何貼紙風格
+   ========================================= */
+.contact-card button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 12px 20px;
+    
+    background-color: transparent;
+    color: var(--text-main);
+    
+    border: 1px solid var(--text-main);
+    border-radius: 0; 
+    
+    font-family: 'Helvetica Neue', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* 按鈕懸停 - 填滿效果 */
+.contact-card button:hover {
+    background-color: var(--text-main);
+    color: #fff;
+}
+
+/* 裝飾性的小細節 - 在卡片右上角加一個裝飾方塊 */
+.contact-card::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+}
+
+.search-bar-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 20px;
+}
+
+.search-bar-container input {
+  width: 100%;
+  padding: 10px 40px 10px 15px; 
+  border-radius: 25px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.search-bar-container input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+.search-bar-container .search-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #888;
+  pointer-events: none;
+}
+ /* =========================================
+   Home頁面 - 印章互動效果
+   =========================================  */
+.stage {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: transparent; 
+    z-index: 50; 
+}
+
+/* 提示文字 */
+.instruction {
+    position: absolute;
+    bottom: 50px;
+    color: #999;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* =========================================
+   Home頁面 - 印章互動效果
+   ========================================= */
+
+/* 印章動畫的舞台 */
+.stage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--bg-color);
+    z-index: 50;
+}
+
+/* 提示文字 */
+.instruction {
+    position: absolute;
+    top: 30%;
+    font-size: 0.9rem;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-weight: 700;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* 印章動畫的舞台 */
+.stage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    
+    /* ❗ 關鍵修正：將背景設為透明，讓 body 的點點背景透出來 */
+    background-color: transparent;    
+    z-index: 50;
+}
+
+/* 提示文字 */
+.instruction {
+    position: absolute;
+    top: 30%;
+    font-size: 0.9rem;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-weight: 700;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* 印章容器 */
+.morph-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #e05a47 0%, #c94a38 100%);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 
+        0 8px 32px rgba(224, 90, 71, 0.4),
+        0 2px 8px rgba(0, 0, 0, 0.1),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+    overflow: visible;
+    z-index: 10;
+    transition: transform 0.2s ease;
+}
+
+.morph-container:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 12px 40px rgba(224, 90, 71, 0.5),
+        0 4px 12px rgba(0, 0, 0, 0.15),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 印泥擴散效果 */
+.ink-spread {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(
+        rgba(224, 90, 71, 0.45),
+        rgba(224, 90, 71, 0)
+    );
+    border-radius: 50%;
+    transform: scale(0.2);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* 印章 SVG */
+.hanko-svg {
+    width: 80%;
+    height: 80%;
+    fill: var(--accent-color);
+    position: relative;
+    z-index: 2;
+}
+
+/* 卡片內容容器 */
+.card-content {
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    padding: 0;
+    box-sizing: border-box;
+    visibility: hidden;
+    gap: 0;
+    align-items: stretch;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+    overflow: hidden;
+    border-radius: 6px;
+    z-index: 11;
+}
+
+/* 頂部裝飾線 */
+.card-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, 
+        var(--accent-color) 0%, 
+        #f39c12 50%, 
+        var(--accent-color) 100%);
+    z-index: 10;
+}
+
+/* 公司資訊區域 */
+.company-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #1a1a1a 0%, #2d2d2d 100%);
+    padding: 50px 30px;
+    position: relative;
+    min-width: 180px;
+}
+
+.company-info::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50px;
+    bottom: 50px;
+    width: 1px;
+    background: linear-gradient(180deg, 
+        transparent 0%, 
+        rgba(224, 90, 71, 0.5) 50%, 
+        transparent 100%);
+}
+
+.company-name {
+    writing-mode: vertical-rl;
+    font-size: 2.2rem;
+    letter-spacing: 0.4em;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.company-name::before {
+    content: '株式会社';
+    position: absolute;
+    right: -30px;
+    top: 0;
+    font-weight: 900;
+    font-size: 1.2rem;
+    letter-spacing: 0.2em;
+    color: var(--accent-color);
+    opacity: 0.8;
+}
+
+/* 職員列表 */
+.staff-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    padding: 50px 40px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+}
+
+.staff-item {
+    display: grid;
+    grid-template-columns: 3px auto 1fr 1.5fr; 
+    align-items: center;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.staff-item:last-child {
+    border-bottom: none;
+}
+
+.staff-item:hover {
+    background: rgba(224, 90, 71, 0.02);
+    padding-left: 10px;
+}
+
+.staff-item:hover .dot {
+    transform: scaleY(1.2);
+}
+
+/* 裝飾線 */
+.dot {
+    width: 3px;
+    height: 40px;
+    background: linear-gradient(180deg, 
+        transparent 0%, 
+        var(--accent-color) 50%, 
+        transparent 100%);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* 職稱 */
+.staff-role {
+    font-size: 1.2rem; 
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* 姓名 */
+.staff-name {
+    font-size: 1.2rem;
+    color: var(--text-main);
+    font-weight: 700;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+}
+
+/* Email */
+.contact-details {
+    font-size: 0.8rem;
+    color: #666;
+    font-family: 'Courier New', monospace;
+    white-space: nowrap;
+    padding: 6px 12px;
+    background: rgba(224, 90, 71, 0.05);
+    border-radius: 4px;
+    border-left: 2px solid var(--accent-color);
+    transition: all 0.3s ease;
+}
+
+.staff-item:hover .contact-details {
+    background: rgba(224, 90, 71, 0.1);
+    color: var(--accent-color);
+}
+
+
+.home_link {
+    /* 基礎排版與字體 */
+    position: fixed;
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-main); /* 主文字顏色 */
+    text-decoration: none; /* 移除預設下劃線 */
+    top: 40px;
+    left: 40px;
+    /* 點綴：細實線作為底線 */
+    border-bottom: 1px solid rgba(26, 26, 26, 0.3); /* 柔和的深灰線 */
+    padding-bottom: 2px;
+    
+    transition: all 0.2s ease;
+    cursor: pointer;
+    letter-spacing: 0.05em; /* 輕微字距 */
+}
+
+.home_link:hover {
+    color: var(--accent-color); /* 懸停變為印章紅 */
+    
+    /* 懸停效果：下劃線變成實心的磚紅色，模擬印章效果 */
+    border-bottom: 2px solid var(--accent-color); 
+    padding-bottom: 1px; /* 調整 padding 保持位置穩定 */
+}
+
+.home_link:active {
+    opacity: 0.8;
+}
