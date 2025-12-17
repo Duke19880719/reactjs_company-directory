@@ -7,12 +7,15 @@
 | 分類     | 技術/函式庫                        | 說明 |
 
 | 前端框架 | React (搭配 Vite)                  | 應用程式的基礎，實現組件化開發，提高程式碼的重用性與維護性。 |
+
 | 路由系統 | React Router DOM (BrowserRouter)   | 用於定義和管理應用程式的導航結構，使頁面切換無需重新載入，實現單頁應用程式（SPA）的體驗。 
 
 | 狀態管理 | React Context API                  | 用於建立全局狀態 (user 列表、is_loading)，集中管理資料和 CRUD 操作函數，避免 props 逐層傳遞（Prop Drilling）。 
 
 | 資料來源 | JSONPlaceholder (Mock API)         | 作為後端資料的模擬來源，用於初始資料讀取和模擬網路請求。 |
+
 | 性能優化 | useMemo                            | 用於緩存搜尋結果的計算，避免在不相關的狀態變動時重複執行複雜的過濾邏輯。 
+
 | 動畫/互動| GSAP (GreenSock Animation Platform)| 用於實現首頁中「印章轉化為資訊卡片」的複雜且高質量的 morph 動畫效果。 
 
 ## ⚙️ 二、 React.js 技術實作細節與設計模式
